@@ -31,6 +31,9 @@ jobs:
     - name: Build
       run: dotnet build Flux.Abstractions.slnx --no-restore --configuration Release
 
+    - name: Test
+      run: dotnet test --solution Flux.Abstractions.slnx --no-build --configuration Release --hangdump --hangdump-timeout 5m
+
     # This package must stay dependency-free: it sits below every consumer, so any
     # PackageReference added here becomes a version floor for the whole ecosystem.
     # Checked here rather than by convention, because the cost of noticing it late is high.

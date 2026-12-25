@@ -63,6 +63,10 @@ jobs:
       if: steps.check_tag.outputs.exists == 'false'
       run: dotnet build Flux.Abstractions.slnx --no-restore --configuration Release
 
+    - name: Test
+      if: steps.check_tag.outputs.exists == 'false'
+      run: dotnet test --solution Flux.Abstractions.slnx --no-build --configuration Release --hangdump --hangdump-timeout 5m
+
     - name: Pack
       if: steps.check_tag.outputs.exists == 'false'
       run: dotnet pack src/Flux.Abstractions/Flux.Abstractions.csproj --no-build --configuration Release --output ./nupkg
